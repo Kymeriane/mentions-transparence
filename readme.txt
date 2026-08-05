@@ -1,23 +1,25 @@
 === Mentions transparence ===
 Contributors: kymeriane
-Tags: transparence, presse, sponsorisation, collaboration, disclosure
+Tags: transparence, presse, sponsorisation, collaboration, ia, disclosure
 Requires at least: 5.6
 Tested up to: 6.6
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 
-Affiche automatiquement une ou plusieurs mentions de transparence au-dessus de vos articles : service presse, clé presse, sponsorisation, collaboration commerciale.
+Affiche automatiquement une ou plusieurs mentions de transparence au-dessus de vos articles : service presse, clé presse, sponsorisation, collaboration commerciale, utilisation de l'IA, reprise.
 
 == Description ==
 
 Ce plugin ajoute :
 
-1. Une case "Mentions de transparence" dans l'écran d'édition de chaque article, avec 4 cases à cocher :
+1. Une case "Mentions de transparence" dans l'écran d'édition de chaque article, avec 6 cases à cocher :
    - Service presse
    - Clé presse
    - Sponsorisation
    - Collaboration commerciale
+   - Utilisation de l'IA
+   - Reprise
    Plusieurs mentions peuvent être cochées en même temps sur un même article.
 
 2. Un affichage automatique, sous forme de badges colorés, juste au-dessus du contenu de l'article, pour chaque mention cochée.
@@ -53,7 +55,16 @@ Par défaut, uniquement sur les articles (post type "post"). Il est possible d'�
 = Puis-je changer les couleurs et les textes ? =
 Oui, directement depuis Réglages > Mentions transparence, avec un sélecteur de couleur.
 
+= Quand utiliser la mention "Utilisation de l'IA" ? =
+Dès que l'IA a été utilisée dans la production de l'article : rédaction, traduction, relecture, génération d'idées, etc.
+
+= Quand utiliser la mention "Reprise" ? =
+Lorsque l'article reprend, au mot près ou presque, un contenu publié ailleurs (communiqué de presse, article source...), qu'il y ait eu recours à l'IA ou non. À combiner avec "Utilisation de l'IA" si la reprise a été faite avec son aide.
+
 == Changelog ==
+
+= 1.5.0 =
+* Ajout de deux mentions distinctes : "Utilisation de l'IA" (dès que l'IA intervient dans la production de l'article) et "Reprise" (contenu repris au mot près d'une source externe).
 
 = 1.4.0 =
 * Les sections Langue, Emplacement, Utilisation manuelle et Badges peuvent désormais se replier/déplier, en plus de chaque badge individuellement. L'état est mémorisé dans le navigateur.
