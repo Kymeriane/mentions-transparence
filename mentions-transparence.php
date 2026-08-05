@@ -3,7 +3,7 @@
  * Plugin Name: Mentions transparence
  * Plugin URI: https://example.com
  * Description: Affiche automatiquement au-dessus de vos articles une ou plusieurs mentions de transparence : service presse, clé presse, sponsorisation, collaboration commerciale. Textes, icônes, couleurs et langue d'affichage (français/anglais) personnalisables depuis les réglages.
- * Version: 1.4.0
+ * Version: 1.5.0
  * Author: Kymeriane
  * Text Domain: mentions-transparence
  */
@@ -55,6 +55,20 @@ class Mentions_Transparence {
 				'icon'     => '🤝',
 				'color'    => '#15803d',
 				'bg'       => '#dcfce7',
+			),
+			'utilisation_ia' => array(
+				'label_fr' => "Utilisation de l'IA",
+				'label_en' => 'AI-assisted content',
+				'icon'     => '🤖',
+				'color'    => '#0e7490',
+				'bg'       => '#cffafe',
+			),
+			'reprise' => array(
+				'label_fr' => 'Reprise',
+				'label_en' => 'Reprint',
+				'icon'     => '📋',
+				'color'    => '#475569',
+				'bg'       => '#e2e8f0',
 			),
 		);
 	}
