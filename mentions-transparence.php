@@ -1,11 +1,13 @@
 <?php
 /**
  * Plugin Name: Mentions transparence
- * Plugin URI: https://example.com
- * Description: Affiche automatiquement au-dessus de vos articles une ou plusieurs mentions de transparence : service presse, clé presse, sponsorisation, collaboration commerciale. Textes, icônes, couleurs et langue d'affichage (français/anglais) personnalisables depuis les réglages.
- * Version: 1.5.0
+ * Plugin URI: https://github.com/Kymeriane/mentions-transparence
+ * Description: Affiche automatiquement au-dessus de vos articles une ou plusieurs mentions de transparence : service presse, clé presse, sponsorisation, collaboration commerciale, utilisation de l'IA, reprise. Textes, icônes, couleurs et langue d'affichage (français/anglais) personnalisables depuis les réglages.
+ * Version: 1.5.1
  * Author: Kymeriane
  * Text Domain: mentions-transparence
+ * License: GPLv2 or later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -225,7 +227,7 @@ class Mentions_Transparence {
 					<span>%3$s %4$s</span>
 				</label>',
 				esc_attr( $key ),
-				$checked,
+				esc_attr( $checked ),
 				esc_html( $data['icon'] ),
 				esc_html( $this->get_label( $data ) )
 			);
@@ -235,7 +237,7 @@ class Mentions_Transparence {
 	}
 
 	public function save_meta_box( $post_id ) {
-		if ( ! isset( $_POST[ self::NONCE_NAME ] ) || ! wp_verify_nonce( wp_unslash( $_POST[ self::NONCE_NAME ] ), self::NONCE_ACTION ) ) {
+		if ( ! isset( $_POST[ self::NONCE_NAME ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ self::NONCE_NAME ] ) ), self::NONCE_ACTION ) ) {
 			return;
 		}
 
@@ -447,7 +449,7 @@ class Mentions_Transparence {
 											name="<?php echo esc_attr( self::OPTION_KEY ); ?>[<?php echo esc_attr( $key ); ?>][bg]"
 											value="<?php echo esc_attr( $data['bg'] ); ?>" />
 									</label>
-									<span>Aperçu : <?php echo $this->render_single_badge( $key, $data ); ?></span>
+									<span>Aperçu : <?php echo wp_kses_post( $this->render_single_badge( $key, $data ) ); ?></span>
 								</fieldset>
 							</td>
 						</tr>
